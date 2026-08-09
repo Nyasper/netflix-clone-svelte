@@ -54,7 +54,7 @@
 
     isHovered = true;
   };
-  const hidePopover = (e?: MouseEvent) => {
+  const hidePopover = (e: MouseEvent | undefined) => {
     e?.stopPropagation();
 
     if (isHovered || movie || isTrailerDisplayed) {

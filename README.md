@@ -31,16 +31,17 @@ However, the original course project was built with **Svelte 4**, so I took the 
 
 ## 🛠️ Tech Stack
 
-| Technology                                    | Purpose                        |
-| --------------------------------------------- | ------------------------------ |
-| [SvelteKit 2](https://kit.svelte.dev/)        | Full-stack framework & routing |
-| [Svelte 5](https://svelte.dev/)               | UI components with runes       |
-| [TypeScript](https://www.typescriptlang.org/) | Type safety                    |
-| [Tailwind CSS 4](https://tailwindcss.com/)    | Utility-first styling          |
-| [Plyr](https://plyr.io/)                      | Video player                   |
-| [Lucide Svelte](https://lucide.dev/)          | Icon library                   |
-| [Bun](https://bun.sh/)                        | As the package manager         |
-| [Vite](https://vite.dev/)                     | Build tool & dev server        |
+| Technology                                        | Purpose                                               |
+| ------------------------------------------------- | ----------------------------------------------------- |
+| [SvelteKit 2](https://kit.svelte.dev/)            | Full-stack framework & routing                        |
+| [Svelte 5](https://svelte.dev/)                   | UI components with runes                              |
+| [TypeScript](https://www.typescriptlang.org/)     | Type safety                                           |
+| [Tailwind CSS 4](https://tailwindcss.com/)        | Utility-first styling                                 |
+| [Plyr](https://plyr.io/)                          | Video player                                          |
+| [Lucide Svelte](https://lucide.dev/)              | Icon library                                          |
+| [Bun](https://bun.sh/)                            | As the package manager                                |
+| [Vite](https://vite.dev/)                         | Build tool & dev server                               |
+| [Cloudflare Pages](https://pages.cloudflare.com/) | Hosting & serverless functions (`adapter-cloudflare`) |
 
 ---
 
@@ -72,6 +73,8 @@ TMDB_API_KEY=your_tmdb_api_key_here
 
 > You can get a free API key from [The Movie Database (TMDB)](https://www.themoviedb.org/settings/api).
 
+The key is read at runtime from the server (Cloudflare Pages secret via `$env/dynamic/private`) and is **never** exposed to the client.
+
 ### Running the Development Server
 
 ```bash
@@ -84,8 +87,26 @@ Then open [http://localhost:5173](http://localhost:5173) in your browser.
 
 ```bash
 bun run build
-bun run start
+bun run preview
 ```
+
+The build outputs a single Cloudflare Pages function to `.svelte-kit/cloudflare`.
+
+---
+
+## 🚀 Deploying to Cloudflare Pages
+
+Deployment is handled automatically by the GitHub Actions workflow (`.github/workflows/deploy-cloudflare.yml`) on every push to `main`.
+
+### Required GitHub repository secrets
+
+| Secret                  | Description                                 |
+| ----------------------- | ------------------------------------------- |
+| `CLOUDFLARE_API_TOKEN`  | Cloudflare API token with Pages edit access |
+| `CLOUDFLARE_ACCOUNT_ID` | Your Cloudflare account ID                  |
+| `TMDB_API_KEY`          | Your TMDB API key                           |
+
+The workflow builds the app, pushes `TMDB_API_KEY` as a Cloudflare Pages secret, and publishes the `netflix-clone-svelte` project.
 
 ---
 
