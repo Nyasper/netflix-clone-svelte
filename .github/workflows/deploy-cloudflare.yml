@@ -27,8 +27,8 @@ jobs:
 
       - name: Set TMDB_API_KEY secret on Cloudflare Pages
         env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.GENERIC_CF_COUNT_API_KEY }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.GENERIC_CF_COUNT_ID }}
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
         run: |
           bunx wrangler pages project create netflix-clone-svelte --production-branch=main || true
@@ -38,8 +38,8 @@ jobs:
       - name: Publish to Cloudflare Pages
         uses: cloudflare/wrangler-action@v4
         with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          apiToken: ${{ secrets.GENERIC_CF_COUNT_API_KEY }}
+          accountId: ${{ secrets.GENERIC_CF_COUNT_ID }}
           command: pages deploy .svelte-kit/cloudflare --project-name=netflix-clone-svelte --branch=main
           preCommands: |
             wrangler pages project create netflix-clone-svelte --production-branch=main || true

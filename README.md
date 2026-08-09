@@ -102,8 +102,8 @@ Deployment is handled automatically by the GitHub Actions workflow (`.github/wor
 
 | Secret                  | Description                                 |
 | ----------------------- | ------------------------------------------- |
-| `CLOUDFLARE_API_TOKEN`  | Cloudflare API token with Pages edit access |
-| `CLOUDFLARE_ACCOUNT_ID` | Your Cloudflare account ID                  |
+| `GENERIC_CF_COUNT_API_KEY` | Cloudflare API token with Pages edit access |
+| `GENERIC_CF_COUNT_ID`      | Your Cloudflare account ID                  |
 | `TMDB_API_KEY`          | Your TMDB API key                           |
 
 The workflow builds the app, pushes `TMDB_API_KEY` as a Cloudflare Pages secret, and publishes the `netflix-clone-svelte` project.
